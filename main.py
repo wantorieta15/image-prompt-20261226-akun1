@@ -1,92 +1,97 @@
 #!/usr/bin/env python3
-"""Emit the entry for "One Image Prompt That Always Works".
+"""Write the entry for the "One Image Prompt That Always Works" bounty.
 
-Think of the prompt as a small stage set with exactly one swappable
-actor. The slot marked ``{subject}`` can hold a grandmother, a
-saxophone, a wet dog, or a stack of oranges; everything around that
-slot stays nailed down. That tension is the whole trick: the picture
-is free to change its cast while the staging, the lens, and the
-afternoon light keep signing every result as part of one series.
+A prompt that survives any subject swap cannot be a description;
+it has to be a recipe. Descriptions freeze one picture in place.
+Recipes lock the method and let the ingredient change. Here there
+is exactly one ingredient: the ``{subject}`` hole opening line one.
+Swap in a fisherman, a red scooter, a stack of melons, a nervous
+bridesmaid -- the rest of the sentence never moves. Everything
+after the hole is method, and method is what forces unrelated
+subjects to return as frames from a single, coherent series.
 
-The first line walks through the staging in the order a photographer
-would set it up:
+That method is sequenced the way a photographer builds a shot.
 
-1. Placement before anything else. The subject is named up front,
-   where image models pay the most attention, and in the same breath
-   it is shoved ``off-center``. Centring would fill the frame and
-   leave the rest of the sentence with nothing to do. Pushing the
-   subject aside opens a quiet stretch of empty frame beside it, and
-   that emptiness is what lets the wall and the shadow read as
-   composition instead of decoration.
+First, composition: ``off-center``, applied the instant the subject
+is named. Centred subjects devour the frame and demote the
+background to filler. Pushed off-centre, the subject leaves a calm
+field of negative space beside it -- not wasted space, but the
+surface where wall and shadow can actually register. Every image
+inherits the same quiet, editorial balance, whatever stands before
+the lens.
 
-2. Then the camera is pinned down: ``eye-level 50mm photo``. Looking
-   straight at the subject, neither up in admiration nor down like a
-   security camera, keeps the encounter honest. A 50mm lens roughly
-   matches how a person standing there would see the scene, so faces
-   do not bulge and backgrounds do not collapse. Calling it a photo,
-   rather than a picture or a render, nudges the model toward grain,
-   skin, dust, and real light falloff instead of polished CGI.
+Second, the camera: ``eye-level 50mm photo`` locks three decisions
+in four words. Eye level refuses both worship and surveillance --
+no looking up in admiration, no looking down in judgement; subject
+and viewer meet as equals. Fifty millimetres is the neutral focal
+length, nearest to standing there yourself, so proportions stay
+honest: no wide-angle swelling, no telephoto flattening. And
+"photo" drags the model toward real surfaces, real grain, real
+light falloff, and away from illustration or glossy CGI.
 
-3. Behind the subject goes a ``pale sunlit wall`` -- intentionally
-   plain, intentionally bright. A light wall separates almost any
-   subject by tone alone, whatever its colour or material, and it
-   quietly explains the strong sun without burning characters on a
-   street, a town, or a season. The word "sunlit" also locks the
-   scene into hard midday daylight, which the last beat depends on.
+Third, the backdrop: a ``pale sunlit wall``, plain by design, and
+the plainness carries weight. A bright, near-empty wall separates
+almost any subject by tone alone -- dark or light, rough or shiny.
+It also smuggles in the weather for free. "Sunlit" commits the
+scene to fierce midday sun without spending a single character on
+city, season, or hour -- precisely the hard light the closing
+detail depends on.
 
-4. Last comes the non-negotiable detail: a ``hard striped
-   canvas-awning shadow across its side``. Vague praise like
-   "beautiful lighting" lets a model improvise; a named physical
-   event does not. Stripes stamp a bold graphic rhythm across the
-   subject that survives even at thumbnail size. "Hard" rules out the
-   soft gradients models reach for by default. Naming the canvas
-   awning gives the shadow a believable cause, with edges that are
-   crisp yet faintly softened by fabric. And landing the stripes
-   across the subject's side, not merely on the wall behind it,
-   stitches subject and setting into the same pool of light.
+Fourth, the detail that must never vanish: a ``hard striped
+canvas-awning shadow across its side``. This is the recipe's
+signature, phrased as a physical event, never a mood. "Beautiful
+lighting" invites improvisation; awning stripes give the model
+something exact to draw. Those stripes beat a bold graphic rhythm
+across the subject, legible even at thumbnail size. "Hard" bans
+the soft, blurry gradients models default to. Naming the canvas
+awning supplies a credible cause, edges crisp yet faintly softened
+by fabric. And the shadow crosses the subject's side, not merely
+the wall behind it, stitching subject and setting into one pool
+of light instead of leaving the subject pasted on.
 
-The second line repeats the detail by itself: ``striped
-canvas-awning shadow``. Saying it twice is the cheapest weighting
-tool a prompt has -- no extra adjectives, just the same instruction
-again, so the model treats the shadow as mandatory and a human
-reader understands it must survive every subject swap.
+Line two repeats that detail alone, verbatim: ``striped
+canvas-awning shadow``. Repetition is the cheapest weighting a
+prompt can buy. Stated twice, with no added adjectives, it tells
+the model this element outranks all else and tells any human
+reader what must survive every swap. A generation without those
+stripes has failed the one instruction it was given twice.
 
-Nothing here presumes a size, a species, a material, or a century.
-If it can stand or sit in front of a wall, it can sit off-centre,
-meet a 50mm lens at eye level, and take striped awning light across
-its side. Change the one slot and the image is new; keep the staging
-and the series holds together. One free variable, everything else
-disciplined -- that is what makes the prompt reusable.
+Nothing here presumes size, species, material, or century. Anything
+that can stand or sit before a wall can sit off-centre, meet a
+50mm lens at eye level, and take striped awning light across its
+side. One free variable; everything else disciplined. That is why
+the prompt keeps working.
 
-Before writing, the script checks the entry against the rules: 1 to
-140 characters in total, exactly two lines, the second line equal to
-the forced detail, and no trailing newline. It then writes
-``entry.txt`` straight to its final path -- no temporary file and no
-atomic replace -- inside ``MAKEFUN_OUTPUT_DIR`` when that variable is
-set and ``/output`` otherwise, finally setting mode 0o644 so a
-grader running as a different user can still read the file.
+Before writing, this script validates the entry: exactly 140
+characters, exactly two lines, the second line equal to the forced
+detail, the ``{subject}`` hole present, and no trailing newline. It
+then writes ``entry.txt`` directly to its final path inside
+``MAKEFUN_OUTPUT_DIR`` when that variable is set, or ``/output``
+otherwise, and sets mode 0o644 so a grader running as a different
+user can still read the file.
 """
 
 import os
 import sys
 
-# The exact entry: 140 characters including the newline between the
-# two lines, and no trailing newline at the end.
+# The entry, character for character: 140 characters in total,
+# including the newline between the two lines, with no trailing
+# newline after the second line.
 ENTRY = (
     "{subject} off-center, eye-level 50mm photo, pale sunlit wall, "
     "hard striped canvas-awning shadow across its side\n"
     "striped canvas-awning shadow"
 )
 
-# The forced detail that the second line must repeat verbatim.
+# The mandatory detail, repeated alone on the second line.
 DETAIL = "striped canvas-awning shadow"
 
 
 def validate(entry):
-    """Check the entry against the bounty rules; raise on failure."""
-    if not 1 <= len(entry) <= 140:
+    """Raise ValueError unless the entry obeys every bounty rule."""
+    if len(entry) != 140:
         raise ValueError(
-            "entry must be 1-140 characters, got %d" % len(entry)
+            "entry must be exactly 140 characters, got %d" % len(entry)
         )
     lines = entry.split("\n")
     if len(lines) != 2:
@@ -95,31 +100,33 @@ def validate(entry):
         )
     if lines[1] != DETAIL:
         raise ValueError(
-            "second line must be the detail %r, got %r"
-            % (DETAIL, lines[1])
+            "second line must be %r, got %r" % (DETAIL, lines[1])
         )
+    if "{subject}" not in lines[0]:
+        raise ValueError("first line must keep the {subject} hole")
     if entry.endswith("\n"):
         raise ValueError("entry must not end with a trailing newline")
-    if "{subject}" not in lines[0]:
-        raise ValueError("first line must keep the {subject} slot")
 
 
 def main():
-    """Validate the entry and write it to the output directory."""
+    """Validate the entry, write it out, and print a summary."""
     validate(ENTRY)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
 
-    # Write directly to the final path and chmod explicitly.  A
-    # temporary-file-plus-replace dance can leave the file at mode
-    # 0600, which a grader running as another user cannot read.
+    # Write straight to the final path, then chmod explicitly, so
+    # the file lands readable (0644) for any grader user.
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY)
     os.chmod(path, 0o644)
 
-    print("wrote %s (%d characters, 2 lines)" % (path, len(ENTRY)))
+    print(
+        "wrote %s: %d characters, %d lines, mode 644"
+        % (path, len(ENTRY), ENTRY.count("\n") + 1)
+    )
+    print(ENTRY)
     return 0
 
 
